@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-version="v261225-1039">
+<head>
+<meta charset="utf-8">
+<title>Streets of Glastonbury</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120a24">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23120a24'/><path d='M22 78V24l18 16h20l18-16v54z' fill='%23efb878'/></svg>">
+<meta name="description" content="A pixel-art side-scrolling beat 'em up in the style of 1990s console brawlers. Three cats, Mo, Mr Mews and Joe, claw their way through a stylised Glastonbury: the High Street, the Abbey ruins and the Tor. One to three players on keyboard, gamepad or touch.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--ink:#fff0d0;--dim:#b8a0d0;--bg:#120a24;--line:#4a2a68;--hot:#ff9a3a}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Trebuchet MS","Segoe UI",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:none}
+#cab{height:100dvh;display:flex;flex-direction:column;background:linear-gradient(#1d1238,#120a24 60%,#0c0718);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#stage{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
+canvas{image-rendering:pixelated;display:block;box-shadow:0 0 0 2px #0c0718,0 0 0 4px var(--line),0 12px 50px #0008}
+nav{display:flex;gap:8px 18px;align-items:center;justify-content:center;flex-wrap:wrap;padding:6px 12px}
+nav span{color:var(--dim)}nav b{color:var(--ink);font-weight:600}
+nav button{font:inherit;color:var(--ink);background:#2c1a4a;border:1px solid var(--line);border-radius:6px;padding:6px 14px;min-height:34px;cursor:pointer}
+nav button:hover{background:#3d2464}button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+#pad{display:none}
+@media (pointer:coarse){
+ nav span{display:none}nav button{min-height:44px}
+ #pad{display:flex;justify-content:space-between;align-items:center;padding:6px 18px 14px;gap:16px}
+ #dpad{width:132px;height:132px;border-radius:50%;background:#2c1a4acc;border:2px solid var(--line);display:grid;place-items:center;touch-action:none}
+ #dpad i{width:56px;height:56px;border-radius:50%;background:var(--dim)}
+ #btns{display:grid;grid-template-columns:76px 76px;gap:10px}
+ #btns button{font:600 14px "Trebuchet MS",sans-serif;height:60px;border-radius:30px;border:2px solid #0006;color:#1a1026;touch-action:none}
+ #btns :nth-child(1){background:#8fd0ff}#btns :nth-child(2){background:#fff0d0}#btns :nth-child(3){background:#ff9a3a}#btns :nth-child(4){background:#ffe14a}
+}
+@media (pointer:coarse) and (orientation:landscape){
+ #pad{position:fixed;inset:auto 0 0 0;padding:0 max(14px,env(safe-area-inset-right)) 14px max(14px,env(safe-area-inset-left));pointer-events:none}#pad>*{pointer-events:auto;opacity:.72}
+ nav{position:fixed;top:4px;right:max(4px,env(safe-area-inset-right));flex-direction:column;align-items:flex-end;opacity:.7;padding:2px}nav button{min-height:40px;padding:4px 10px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div id="cab">
+ <div id="stage"><canvas id="screen" width="480" height="270" role="img" aria-label="Streets of Glastonbury game screen"></canvas></div>
+ <div id="pad"><div id="dpad"><i></i></div><div id="btns"><button data-b="spc">Special</button><button data-b="call">Milk</button><button data-b="atk">Swipe</button><button data-b="jmp">Jump</button></div></div>
+ <nav><span><b>Z / F</b> swipe</span><span><b>X / G</b> jump</span><span><b>C / H</b> special</span><span><b>V / T</b> milk float</span><button id="pause">Pause</button><button id="mute">Sound on</button><button id="full">Full screen</button></nav>
+</div>
+<script src="js/cat_sprites.js?v=261225-1039"></script>
+<script src="js/pix.js?v=261225-1039"></script>
+<script src="js/cats.js?v=261225-1039"></script>
+<script src="js/foes_art.js?v=261225-1039"></script>
+<script src="js/scenery.js?v=261225-1039"></script>
+<script src="js/music.js?v=261225-1039"></script>
+<script src="js/audio.js?v=261225-1039"></script>
+<script src="js/input.js?v=261225-1039"></script>
+<script src="js/game.js?v=261225-1039"></script>
+<script src="js/render.js?v=261225-1039"></script>
+<script src="js/main.js?v=261225-1039"></script>
+<!-- Visitor counts (GoatCounter: no cookies, no personal data). It ignores file:// and localhost, so local copies and test runs aren't counted. -->
+<script data-goatcounter="https://lambsubstitute.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- Play time (GoatCounter events): one event per visit at 1, 5, 15 and 30 minutes, counting only time the tab is on screen. -->
+<script>
+(function () {
+    var GAME = 'streets-of-glastonbury', MARKS = [1, 5, 15, 30], played = 0, sent = 0;
+    var last = document.hidden ? null : Date.now();
+    function tick() {
+        var now = Date.now();
+        if (last !== null) played += now - last;
+        last = document.hidden ? null : now;
+        while (sent < MARKS.length && played >= MARKS[sent] * 60000) {
+            if (!(window.goatcounter && window.goatcounter.count)) return;
+            var m = MARKS[sent++];
+            window.goatcounter.count({ path: GAME + '-played-' + m + 'm', title: 'Played ' + m + ' min', event: true });
+        }
+    }
+    document.addEventListener('visibilitychange', tick);
+    setInterval(tick, 5000);
+})();
+</script>
+</body>
+</html>
