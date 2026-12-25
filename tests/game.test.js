@@ -17,7 +17,7 @@ function load() {
 }
 
 test('every script in the page exists and parses', () => {
-  assert.equal(scripts.length, 11);
+  assert.equal(scripts.length, 12);
   for (const s of scripts) { assert.ok(existsSync(new URL(s, root)), s); new vm.Script(read(s)); }
 });
 

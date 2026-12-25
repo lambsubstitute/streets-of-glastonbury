@@ -51,7 +51,7 @@ function drawFoe(g,e,cam){const x=e.x-cam;if(x<-90||x>W+90)return;const A=FOE_AN
  if(e.flash&2)f=tinted(f,'#ffffff');else if(e.st==='wind'&&e.t>4&&(e.t>>2)%3===0)f=tinted(f,'rgba(255,90,60,.38)');
  shadow(g,x,e.z,e.F.hw+5,e.y);drawFlip(g,f,x+ox,e.z-e.y,FAX,FAY,face);
  if(e.st==='stun')for(let k=0;k<3;k++){const a=e.t*.12+k*2.09;text(g,'*',x+Math.cos(a)*22,e.z-e.ht-14+Math.sin(a)*5,'#ffe14a')}
- if(e.kind==='rex'&&e.st==='act'&&e.atk==='laser'&&Gm.laser){const L=Gm.laser;g.strokeStyle='rgba(255,60,70,.45)';g.beginPath();g.moveTo(Math.round(x+e.face*44)+.5,Math.round(e.z-44)+.5);g.lineTo(Math.round(L.x-cam)+.5,Math.round(L.z)+.5);g.stroke()}}
+ if(e.kind==='rex'&&e.st==='act'&&e.atk==='laser'&&Gm.laser){const L=Gm.laser;g.strokeStyle='rgba(255,60,70,.45)';g.beginPath();g.moveTo(Math.round(x+e.face*55)+.5,Math.round(e.z-51)+.5);g.lineTo(Math.round(L.x-cam)+.5,Math.round(L.z)+.5);g.stroke()}}
 const A_=k=>A[k];
 function drawFx(g,f,cam){const x=f.x-cam,y=f.z-f.y,k=f.t/f.life;g.globalAlpha=1;
  if(f.k==='puff'){const r=f.r*(1-k*.6);disc(g,x,y,Math.max(1,r|0),f.c)}else if(f.k==='bit'){if(k<.7||f.t&2)box(g,x,y,f.s,f.s,f.c)}

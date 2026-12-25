@@ -1,0 +1,3 @@
+*.bat text eol=crlf
+*.aseprite binary
+*.png binary

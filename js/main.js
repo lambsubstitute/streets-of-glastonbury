@@ -70,8 +70,10 @@ new ResizeObserver(fit).observe($('stage'));
  document.querySelectorAll('[data-b]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);IN.usedTouch=true;IN.touch[b.dataset.b]=1;IN.tapped.add(b.dataset.b)});for(const k of['pointerup','pointercancel'])b.addEventListener(k,()=>IN.touch[b.dataset.b]=0);b.addEventListener('contextmenu',e=>e.preventDefault())})}
 if(matchMedia('(pointer:coarse)').matches)IN.usedTouch=true;
 // boot
-for(const k in CATS)buildCat(k);bakeSprites();portraits();bootTitle();
+async function boot(){
+await loadFoes();for(const k in CATS)buildCat(k);bakeSprites();portraits();bootTitle();
 // bake animation frames in idle slices so nothing hitches mid-fight
-const todo=[];for(const k of ORDER)for(const a in CAT_ANIMS)CAT_ANIMS[a].forEach((_,i)=>todo.push(()=>catFrame(k,a,i)));for(const k in FOE_ANIMS)VAR[k].forEach((_,v)=>{for(const a in FOE_ANIMS[k])FOE_ANIMS[k][a].forEach((_,i)=>todo.push(()=>foeFrame(k,v,a,i)))});
+const todo=[];for(const k of ORDER)for(const a in CAT_ANIMS)CAT_ANIMS[a].forEach((_,i)=>todo.push(()=>catFrame(k,a,i)));for(const k in FOE_ANIMS)for(let v=0;v<FOE_VARS[k];v++)for(const a in FOE_ANIMS[k])FOE_ANIMS[k][a].forEach((_,i)=>todo.push(()=>foeFrame(k,v,a,i)));
 (function bake(){const t=performance.now();while(todo.length&&performance.now()-t<7)todo.shift()();if(todo.length)setTimeout(bake,8)})();
-scr='title';S.title.enter();requestAnimationFrame(loop);
+scr='title';S.title.enter();requestAnimationFrame(loop)}
+boot().catch(e=>{cx.fillStyle='#1a1026';cx.fillRect(0,0,W,H);text(cx,'COULD NOT LOAD THE GAME PICTURES. PLEASE RELOAD.',W/2,H/2,'#ffe14a',{align:'c'});console.error(e)});

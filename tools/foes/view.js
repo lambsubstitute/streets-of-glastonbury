@@ -1,0 +1,3 @@
+(()=>{const L=window.LIST,Z=window.ZOOM||5,cw=window.CELL||100,ch=window.CH||78;const cols=Math.floor(1500/Z/cw);const[c,g]=mk(1500/Z|0,1000/Z|0);for(const k in CATS)buildCat(k);
+L.forEach((q,i)=>{const x=(i%cols)*cw+cw/2,y=(i/cols|0)*ch+ch-6;if(q[0]==='cat'){g.drawImage(catFrame(q[1],'idle',0),x-CAX,y-CAY);return}const v=VAR[q[0]][q[1]],b=new Brush(FW,FH,FAX,FAY,v.line);const A=FOE_ANIMS[q[0]][q[2]];ART[q[0]](b,A[Math.min(q[3]||0,A.length-1)][1],v);g.drawImage(b.canvas(),x-FAX+(q[4]||0),y-FAY)});
+const[d,h]=mk(c.width*Z,c.height*Z);h.drawImage(c,0,0,d.width,d.height);document.body.append(d)})()
